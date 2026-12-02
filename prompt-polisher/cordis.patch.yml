@@ -1,0 +1,5 @@
+# Installs the prompt polisher beside the composer's model selector.
+# Tunables are optional; each default is documented in README.md.
+- insert:
+    - id: prompt-polisher
+      name: '@local/prompt-polisher'

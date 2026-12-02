@@ -1,0 +1,4 @@
+# Installs the prompt vault beside the composer's left tool row.
+- insert:
+    - id: prompt-vault
+      name: '@local/prompt-vault'

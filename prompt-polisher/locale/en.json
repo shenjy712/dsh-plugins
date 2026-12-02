@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prompt Polisher",
+    "description": "Adds a polish chip left of the composer model selector: it rewrites the draft prompt with the Session's selected model and can replace the draft in place."
+  }
+}
