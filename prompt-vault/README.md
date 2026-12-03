@@ -24,14 +24,37 @@ does not lose anything.
 
 ## Use it
 
+> The pictures below are illustrations rendered from this plugin's own
+> stylesheet, not captures of a running app.
+
+The **提示词 / Prompts** control sits at the left end of the composer tool row,
+immediately left of the Polish chip. Clicking it opens the panel above the
+composer:
+
+![The Prompts control and the open panel](docs/images/usage-panel.png)
+
 1. Open the Web GUI and select or start a Session.
-2. Click **提示词** in the composer toolbar, immediately left of the Polish chip.
+2. Click **提示词** in the composer toolbar.
 3. Click **新增** at the bottom of the panel, enter a title and the prompt text,
-   then **保存**.
-4. Close the panel, reload the page (or restart the app), and open the panel
-   again — the prompt is still listed.
-5. Click a prompt row to append its text to the composer draft; hover the row to
-   copy, edit, or delete it.
+   then **保存**. The prompt appears at the top of the list right away.
+
+![The add/edit dialog](docs/images/usage-form.png)
+
+Once prompts are saved, the list supports these actions:
+
+| Action | How it works |
+|---|---|
+| **Insert** | Click a row's title or body. Its text is appended to the composer draft, existing content is kept, and a blank line separates the two. The panel closes and focus returns to the composer. |
+| **Copy** | Hover a row, then click the copy icon. A `已复制` toast confirms it. |
+| **Edit** | Hover a row, click the pencil icon, change the fields, then **保存**. |
+| **Delete** | Hover a row, click the trash icon, then confirm in the `删除这条？` dialog. |
+| **Search** | Type in the search box. The list filters by title and body, case-insensitively, and the header switches to `shown/total 条`. |
+| **Close** | Press `Escape`, click outside the panel, or click **提示词** again. |
+
+Limits: titles are capped at 120 characters, bodies at 20,000 characters, and the
+vault at 500 prompts; the **新增** button is disabled once the vault is full.
+Prompts are stored locally, so closing the panel, reloading the page, or
+restarting the app keeps them.
 
 ## Pieces
 
@@ -44,6 +67,7 @@ does not lose anything.
 | `locale/*.json` | Plugin Manager display metadata (zh/en). |
 | `docs/DETAIL.md` | The bundle's detail page. |
 | `icon.svg` | Bundle icon. |
+| `docs/images/*.png` | Pictures used by the usage section. |
 | [`README.md`](README.md) | This English document. |
 | [`README_zh.md`](README_zh.md) | The Simplified Chinese document (功能、安装、使用方式、数据位置等). |
 

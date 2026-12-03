@@ -25,6 +25,40 @@ reference chips, and while the composer is submitting a message.
 The polishing request is an auxiliary model call: it never enters the Session
 log, never lands in the Agent inbox, and carries no tools.
 
+## Usage
+
+> The pictures below are illustrations rendered from this plugin's own
+> stylesheet, not captures of a running app.
+
+The chip sits at the left end of the composer tool row, next to the model
+selector:
+
+![The Polish chip in the composer tool row](docs/images/usage-chip.png)
+
+1. Open or start a Session and select the model to polish with. When the Session
+   has no model selected, the Host's default model is used.
+2. Type the prompt you want rewritten. Do not attach file or session references —
+   the chip is disabled for those drafts.
+3. Click **Polish**. The chip shows a spinner and stays disabled until the
+   answer arrives.
+4. The polished text replaces the draft as soon as the request finishes.
+
+If you edit the draft while the request is running, the result is **not** applied
+automatically. An **应用润色结果** (use the polished prompt) button and a short
+notice appear beside the chip instead:
+
+![The apply button shown when the draft changed during polishing](docs/images/usage-apply.png)
+
+Click that button to accept the result, or keep typing to discard it.
+
+The chip stays disabled when the draft is empty or whitespace only, when the
+draft carries file or session reference chips, when the composer is submitting a
+message, and while a request is already running.
+
+Failures surface as a short status beside the chip — with the Chinese locale
+these read `润色失败`, `草稿已修改，未自动替换`, `润色超时，请重试`, or
+`无法连接润色服务`.
+
 ## Pieces
 
 | File | Role |
@@ -34,6 +68,7 @@ log, never lands in the Agent inbox, and carries no tools.
 | `cordis.patch.yml` | Inserts the `prompt-polisher` Loader row. |
 | `locale/*.json` | Plugin Manager display metadata (zh/en). |
 | `icon.svg` | Bundle icon. |
+| `docs/images/*.png` | Pictures used by the usage section. |
 | [`README.md`](README.md) | This English document. |
 | [`README_zh.md`](README_zh.md) | The Simplified Chinese document (功能、安装、使用方式、接口、配置等). |
 
